@@ -1,3 +1,4 @@
+
 package com.example.market_rock.service;
 
 import com.example.market_rock.dto.IndexDto;
@@ -5,6 +6,7 @@ import com.example.market_rock.dto.PostDto;
 import com.example.market_rock.dto.swingStockDto.SwingStockDto;
 import com.google.cloud.firestore.FieldValue;
 import com.google.cloud.firestore.Firestore;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,31 +18,26 @@ public class RockService {
         this.db = db;
     }
 
-
-
     // add swing stock
-    public String addSwingStock(SwingStockDto swingStockDto) throws  Exception{
-            swingStockDto.setCreatedAt(FieldValue.serverTimestamp());
-         db.collection("swingstocks").add(swingStockDto).get();
-         return "add success";
+    public ResponseEntity<?> addSwingStock(SwingStockDto swingStockDto) throws Exception {
+        swingStockDto.setCreatedAt(FieldValue.serverTimestamp());
+        db.collection("swingstocks").add(swingStockDto).get();
+        return ResponseEntity.ok().body("success");
     }
 
     // add indexPrice
-    public String addIndexPrice(IndexDto indexDto) throws Exception {
+    public ResponseEntity<?> addIndexPrice(IndexDto indexDto) throws Exception {
         indexDto.setCreatedAt(FieldValue.serverTimestamp());
-        db.collection("indexprice").add(indexDto).get();
-        return "add success";
+        db.collection("indexPrice").add(indexDto).get();
+        return ResponseEntity.ok().body("success");
     }
 
     // add post
-    public  String addPost(PostDto postDto) throws Exception{
-            postDto.setCreatedAt(FieldValue.serverTimestamp());
-            db.collection("post").add(postDto).get();
-            return "add success";
-    };
-
-
-
+    public ResponseEntity<?> addPost(PostDto postDto) throws Exception {
+        postDto.setCreatedAt(FieldValue.serverTimestamp());
+        db.collection("post").add(postDto).get();
+        return ResponseEntity.ok().body("success");
+    }
 
     // end
 

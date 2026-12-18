@@ -15,5 +15,6 @@ public class IndexDto {
     private String stopLoss;
     private String direction;
     private FieldValue createdAt;
+    private int result;
 
 }

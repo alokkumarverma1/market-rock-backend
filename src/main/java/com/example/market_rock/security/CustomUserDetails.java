@@ -1,3 +1,4 @@
+
 package com.example.market_rock.security;
 
 import org.springframework.security.core.GrantedAuthority;
@@ -33,7 +34,7 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public String getUsername() {
-        return email;
+        return uid;
     }
 
     @Override

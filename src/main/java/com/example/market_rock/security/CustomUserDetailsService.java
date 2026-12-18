@@ -21,7 +21,6 @@ public class CustomUserDetailsService implements UserDetailsService {
           if (!data.exists()) {
               throw new UsernameNotFoundException("User not found");
           }
-          System.out.println(data.get("role") +" "+ data.get("email"));
           return new CustomUserDetails(
                   data.getId(),
                   data.getString("email"),

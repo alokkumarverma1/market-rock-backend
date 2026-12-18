@@ -1,3 +1,4 @@
+
 package com.example.market_rock.controller;
 
 import com.example.market_rock.dto.IndexDto;
@@ -18,29 +19,25 @@ public class RockController {
 
     // add rock swing stock
     @PostMapping("/addSwing")
-    public ResponseEntity<?> AddSwingStock(@RequestBody SwingStockDto swingStockDto) throws  Exception{
-           String res = rockService.addSwingStock(swingStockDto);
-           return ResponseEntity.ok().body(res);
-       }
+    public ResponseEntity<?> AddSwingStock(@RequestBody SwingStockDto swingStockDto) throws Exception {
+        ResponseEntity<?> res = rockService.addSwingStock(swingStockDto);
+        return res;
+    }
 
     // add index
     @PostMapping("/addIndex")
-    public ResponseEntity<?> addIndex(@RequestBody IndexDto indexDto) throws Exception{
-    String res = rockService.addIndexPrice(indexDto);
-    return  ResponseEntity.ok().body(res);
+    public ResponseEntity<?> addIndex(@RequestBody IndexDto indexDto) throws Exception {
+        ResponseEntity<?> res = rockService.addIndexPrice(indexDto);
+        return res;
     }
 
     // add post
     @PostMapping("/addPost")
-    public ResponseEntity<?> addPost (@RequestBody PostDto postDto) throws Exception{
-        String res = rockService.addPost(postDto);
-        return  ResponseEntity.ok().body(res);
+    public ResponseEntity<?> addPost(@RequestBody PostDto postDto) throws Exception {
+        ResponseEntity<?> res = rockService.addPost(postDto);
+        return res;
     }
 
 
-
-
-     // end
-    }
-
-
+    // end
+}
